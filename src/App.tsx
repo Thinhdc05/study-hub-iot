@@ -17,7 +17,7 @@ import { DEFAULT_CLUSTERS, DEFAULT_TABLES } from './data/defaultDatabaseSchema';
 import { databaseDesignTabId, databaseNormalizationTabId, DEFAULT_DOC_TABS, firmwareFileMapTabId } from './data/defaultDocTabs';
 import { DbTable, DocTab, CustomPage } from './types';
 import { studyFlowFromHash, studyFlows } from './study/flows';
-import { StudyFlowView } from './study/StudyFlowView';
+import { Atlas as StudyFlowView } from './study/Atlas';
 import { backendTabId, isBackendStudyHash } from './study/backend/backendPaths';
 
 const BackendHandbookView = lazy(() => import('./study/backend/BackendHandbookView'));

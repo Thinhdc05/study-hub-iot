@@ -1,0 +1,3103 @@
+{
+  "db": {
+    "roles": {
+      "id": {
+        "type": "SERIAL",
+        "required": true,
+        "pk": true,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "name": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "description": {
+        "type": "VARCHAR(255)",
+        "required": false,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      }
+    },
+    "users": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "username": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "password_hash": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "email": {
+        "type": "VARCHAR(100)",
+        "required": true,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "full_name": {
+        "type": "VARCHAR(100)",
+        "required": false,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "status": {
+        "type": "VARCHAR(20)",
+        "required": false,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "role_id": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "ref": "roles",
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V1__Init_Auth_Schema.sql"
+      }
+    },
+    "systems": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "owner_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "description": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260922220930__add_updated_at_to_systems_and_spaces.sql"
+      },
+      "electricity_price_per_kwh": {
+        "type": "NUMERIC",
+        "required": false,
+        "pk": false,
+        "file": "V20261022123000__add_usage_runtime_and_custom_pricing.sql"
+      },
+      "lan_key": {
+        "type": "VARCHAR(64)",
+        "required": true,
+        "pk": false,
+        "file": "V20261119100000__system_lan_key.sql"
+      },
+      "rescue_pin": {
+        "type": "VARCHAR(6)",
+        "required": true,
+        "pk": false,
+        "file": "V20261207154600__add_rescue_pin_to_systems.sql"
+      }
+    },
+    "spaces": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "systems",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260922220930__add_updated_at_to_systems_and_spaces.sql"
+      },
+      "deleted_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261130093000__add_deleted_at_to_spaces.sql"
+      }
+    },
+    "controllers": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "space_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "spaces",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "mac_address": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "claim_code": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "mqtt_code": {
+        "type": "VARCHAR(255)",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "is_claimed": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "current_version": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "is_online": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "last_active": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "connectivity_mode": {
+        "type": "VARCHAR(20)",
+        "required": true,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "config_version": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "rules_version": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "created_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "updated_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "deleted_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260915232107__add_controller_operational_fields.sql"
+      },
+      "rescue_pin": {
+        "type": "VARCHAR(20)",
+        "required": true,
+        "pk": false,
+        "file": "V20261031095500__add_rescue_pin_to_controllers.sql"
+      },
+      "claim_status": {
+        "type": "VARCHAR(30)",
+        "required": true,
+        "pk": false,
+        "file": "V20261112160000__add_web_serial_claim_fields.sql"
+      },
+      "token_hash": {
+        "type": "VARCHAR(64)",
+        "required": false,
+        "pk": false,
+        "file": "V20261112160000__add_web_serial_claim_fields.sql"
+      },
+      "token_expires_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261112160000__add_web_serial_claim_fields.sql"
+      },
+      "chip_type": {
+        "type": "VARCHAR(100)",
+        "required": false,
+        "pk": false,
+        "file": "V20261112160000__add_web_serial_claim_fields.sql"
+      },
+      "ip_address": {
+        "type": "VARCHAR(45)",
+        "required": false,
+        "pk": false,
+        "file": "V20261116110000__add_ip_address_to_controllers.sql"
+      },
+      "ip_updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261116110000__add_ip_address_to_controllers.sql"
+      },
+      "claimed_by_user_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "users",
+        "file": "V20261124100000__create_ai_drafts.sql"
+      }
+    },
+    "device_templates": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "type": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "default_attributes": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "rated_power_watts": {
+        "type": "NUMERIC",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "driver": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "created_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "updated_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "deleted_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "required_pin_mode": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V20261105220000__add_pin_mode_and_i2c_constraints.sql"
+      },
+      "pin_count": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20261105220000__add_pin_mode_and_i2c_constraints.sql"
+      }
+    },
+    "devices": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "controller_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "controllers",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "template_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "device_templates",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "attributes": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "state": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "space_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "spaces",
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "type": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "created_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "updated_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "deleted_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923200000__add_device_and_template_fields.sql"
+      },
+      "power_override_watts": {
+        "type": "NUMERIC",
+        "required": false,
+        "pk": false,
+        "file": "V20261022123000__add_usage_runtime_and_custom_pricing.sql"
+      },
+      "max_on_minutes": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V20261022123000__add_usage_runtime_and_custom_pricing.sql"
+      },
+      "status": {
+        "type": "VARCHAR(20)",
+        "required": true,
+        "pk": false,
+        "file": "V20261112214500__add_device_status_field.sql"
+      }
+    },
+    "permissions": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "user_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "systems",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "space_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "spaces",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "device_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "devices",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "access_level": {
+        "type": "VARCHAR(20)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      }
+    },
+    "guest_tokens": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "device_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "devices",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "issued_by": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "expires_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "revoked": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      }
+    },
+    "rules": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "systems",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "condition": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "action": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "cooldown_seconds": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "sync_to_edge": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "is_active": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923113323__add_rule_evaluation_state.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923113323__add_rule_evaluation_state.sql"
+      },
+      "last_triggered_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260923113323__add_rule_evaluation_state.sql"
+      },
+      "last_condition_states": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V20261118120000__rule_multi_condition_priority.sql"
+      },
+      "priority": {
+        "type": "INTEGER",
+        "required": true,
+        "pk": false,
+        "file": "V20261118120000__rule_multi_condition_priority.sql"
+      },
+      "notify_enabled": {
+        "type": "BOOLEAN",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      }
+    },
+    "sequences": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "systems",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "steps": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      }
+    },
+    "sequence_executions": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "sequence_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "sequences",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "triggered_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "users",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "status": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "current_step_index": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "started_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      }
+    },
+    "telemetry_logs": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "device_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "devices",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "payload": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "is_synced_from_offline": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "boot_session_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261022100000__add_sync_idempotency_to_logs.sql"
+      },
+      "seq": {
+        "type": "BIGINT",
+        "required": false,
+        "pk": false,
+        "file": "V20261022100000__add_sync_idempotency_to_logs.sql"
+      }
+    },
+    "action_logs": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "device_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "devices",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "triggered_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "action_type": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "command_payload": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "is_synced_from_offline": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "boot_session_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261022100000__add_sync_idempotency_to_logs.sql"
+      },
+      "seq": {
+        "type": "BIGINT",
+        "required": false,
+        "pk": false,
+        "file": "V20261022100000__add_sync_idempotency_to_logs.sql"
+      }
+    },
+    "daily_energy_usage": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "device_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "devices",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "record_date": {
+        "type": "DATE",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "total_kwh": {
+        "type": "NUMERIC",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "estimated_cost": {
+        "type": "NUMERIC",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261021123238__add_energy_indexes_and_timestamps.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261021123238__add_energy_indexes_and_timestamps.sql"
+      },
+      "runtime_seconds": {
+        "type": "BIGINT",
+        "required": false,
+        "pk": false,
+        "file": "V20261022123000__add_usage_runtime_and_custom_pricing.sql"
+      },
+      "auto_runtime_seconds": {
+        "type": "BIGINT",
+        "required": false,
+        "pk": false,
+        "file": "V20261022123000__add_usage_runtime_and_custom_pricing.sql"
+      }
+    },
+    "ota_firmwares": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "version_tag": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "file_url": {
+        "type": "VARCHAR(500)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "release_notes": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "uploaded_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "checksum_sha256": {
+        "type": "VARCHAR(64)",
+        "required": true,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "file_size_bytes": {
+        "type": "BIGINT",
+        "required": true,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "storage_key": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "created_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "updated_by": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      }
+    },
+    "ota_logs": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "controller_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "controllers",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "firmware_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "ota_firmwares",
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "status": {
+        "type": "VARCHAR(50)",
+        "required": true,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V2__Init_IoT_Core.sql"
+      },
+      "target_version": {
+        "type": "VARCHAR(50)",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "progress_percent": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "error_code": {
+        "type": "VARCHAR(100)",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "error_message": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20261021210000__update_ota_tables.sql"
+      }
+    },
+    "refresh_tokens": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V20260915152914__seed_super_admin_role_refresh_tokens_and_default_admin_user.sql"
+      },
+      "user_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V20260915152914__seed_super_admin_role_refresh_tokens_and_default_admin_user.sql"
+      },
+      "expires_at": {
+        "type": "TIMESTAMP",
+        "required": true,
+        "pk": false,
+        "file": "V20260915152914__seed_super_admin_role_refresh_tokens_and_default_admin_user.sql"
+      },
+      "revoked": {
+        "type": "BOOLEAN",
+        "required": true,
+        "pk": false,
+        "file": "V20260915152914__seed_super_admin_role_refresh_tokens_and_default_admin_user.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20260915152914__seed_super_admin_role_refresh_tokens_and_default_admin_user.sql"
+      }
+    },
+    "dashboard_configs": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "user_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "systems",
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "layout_name": {
+        "type": "VARCHAR(100)",
+        "required": true,
+        "pk": false,
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "widgets": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261031211500__create_user_dashboard_configs.sql"
+      }
+    },
+    "ai_interaction_logs": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "user_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "conversation_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "turn": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "feature": {
+        "type": "VARCHAR(30)",
+        "required": true,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "prompt": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "raw_output": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "status": {
+        "type": "VARCHAR(20)",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "attempts": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "outcome": {
+        "type": "VARCHAR(30)",
+        "required": true,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "error_detail": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "latency_ms": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "prompt_tokens": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "output_tokens": {
+        "type": "INT",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261116100000__create_ai_interaction_logs.sql"
+      }
+    },
+    "ai_drafts": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "owner_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "kind": {
+        "type": "VARCHAR(16)",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "new_system_name": {
+        "type": "VARCHAR(255)",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "status": {
+        "type": "VARCHAR(16)",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "version": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "conversation_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "summary": {
+        "type": "TEXT",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "content": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "messages": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "claims": {
+        "type": "JSONB",
+        "required": true,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "last_build_error": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "build_result": {
+        "type": "JSONB",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "created_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      },
+      "updated_at": {
+        "type": "TIMESTAMP",
+        "required": false,
+        "pk": false,
+        "file": "V20261124100000__create_ai_drafts.sql"
+      }
+    },
+    "telegram_links": {
+      "user_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "ref": "users",
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "chat_id": {
+        "type": "BIGINT",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "link_token": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "link_expires_at": {
+        "type": "TIMESTAMPTZ",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "binding_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      }
+    },
+    "notifications": {
+      "id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "recipient_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "ref": "users",
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "system_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "ref": "systems",
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "system_name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "kind": {
+        "type": "VARCHAR(30)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "severity": {
+        "type": "VARCHAR(10)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "origin": {
+        "type": "VARCHAR(10)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "subject_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "subject_name": {
+        "type": "VARCHAR(255)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "occurred_at": {
+        "type": "TIMESTAMPTZ",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "received_at": {
+        "type": "TIMESTAMPTZ",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "read_at": {
+        "type": "TIMESTAMPTZ",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "action_executed": {
+        "type": "BOOLEAN",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "source_controller_id": {
+        "type": "UUID",
+        "required": false,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      }
+    },
+    "telegram_deliveries": {
+      "notification_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": true,
+        "ref": "notifications",
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "binding_id": {
+        "type": "UUID",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "status": {
+        "type": "VARCHAR(10)",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "attempts": {
+        "type": "INT",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      },
+      "next_attempt_at": {
+        "type": "TIMESTAMPTZ",
+        "required": true,
+        "pk": false,
+        "file": "V20261201100000__add_notifications.sql"
+      }
+    }
+  },
+  "types": {
+    "EnergySummary": {
+      "system_id": "string",
+      "system_name": "string",
+      "from_date": "string",
+      "to_date": "string",
+      "total_runtime_seconds": "number",
+      "formatted_runtime": "string",
+      "auto_runtime_seconds": "number",
+      "manual_runtime_seconds": "number",
+      "auto_runtime_percentage": "number",
+      "total_kwh": "number",
+      "estimated_cost": "number",
+      "electricity_price_per_kwh": "number",
+      "currency": "string",
+      "is_estimated": "boolean"
+    },
+    "DeviceUsage": {
+      "device_id": "string",
+      "device_name": "string",
+      "space_id": "string",
+      "space_name": "string",
+      "rated_power_watts": "number | null",
+      "power_override_watts": "number | null",
+      "effective_watts": "number",
+      "runtime_seconds": "number",
+      "formatted_runtime": "string",
+      "auto_runtime_seconds": "number",
+      "manual_runtime_seconds": "number",
+      "total_kwh": "number",
+      "estimated_cost": "number",
+      "is_currently_on": "boolean",
+      "current_on_duration_seconds": "number",
+      "max_on_minutes": "number | null",
+      "is_over_runtime_alert": "boolean"
+    },
+    "DailyUsagePoint": {
+      "date": "string",
+      "runtime_seconds": "number",
+      "formatted_runtime": "string",
+      "auto_runtime_seconds": "number",
+      "manual_runtime_seconds": "number",
+      "total_kwh": "number",
+      "estimated_cost": "number"
+    },
+    "ActionLogItem": {
+      "id": "string",
+      "device_id": "string",
+      "deviceId": "? string",
+      "device_name": "? string",
+      "space_name": "? string",
+      "triggered_by": "? string",
+      "triggeredBy": "? string",
+      "action_type": "'MANUAL' | 'AUTOMATED'",
+      "actionType": "? 'MANUAL' | 'AUTOMATED'",
+      "command_payload": "Record<string, unknown>",
+      "commandPayload": "? Record<string, unknown>",
+      "is_synced_from_offline": "boolean",
+      "isSyncedFromOffline": "? boolean",
+      "created_at": "string",
+      "createdAt": "? string"
+    },
+    "TelemetryLogItem": {
+      "id": "string",
+      "device_id": "string",
+      "deviceId": "? string",
+      "device_name": "? string",
+      "space_name": "? string",
+      "payload": "Record<string, unknown>",
+      "is_synced_from_offline": "boolean",
+      "isSyncedFromOffline": "? boolean",
+      "created_at": "string",
+      "createdAt": "? string"
+    },
+    "EnergyFilters": {
+      "systemId": "string",
+      "from": "? string",
+      "to": "? string"
+    },
+    "SystemResponse": {
+      "id": "string",
+      "ownerId": "string",
+      "name": "string",
+      "description": "? string | null",
+      "spacesCount": "? number",
+      "electricityPricePerKwh": "? number",
+      "rescuePin": "? string",
+      "createdAt": "string"
+    },
+    "SpaceResponse": {
+      "id": "string",
+      "systemId": "string",
+      "name": "string",
+      "createdAt": "string",
+      "controllersCount": "? number",
+      "devicesCount": "? number"
+    },
+    "CreateSystemRequest": {
+      "name": "string",
+      "description": "? string",
+      "electricityPricePerKwh": "? number",
+      "rescuePin": "? string"
+    },
+    "UpdateSystemRequest": {
+      "name": "string",
+      "description": "? string",
+      "electricityPricePerKwh": "? number",
+      "rescuePin": "? string"
+    },
+    "CreateSpaceRequest": {
+      "name": "string"
+    },
+    "UpdateSpaceRequest": {
+      "name": "string"
+    },
+    "GetSystemsParams": {
+      "page": "? number",
+      "size": "? number",
+      "sort": "? string",
+      "q": "? string"
+    },
+    "GetSpacesParams": {
+      "page": "? number",
+      "size": "? number",
+      "sort": "? string",
+      "q": "? string"
+    },
+    "LoginRequest": {
+      "username": "string",
+      "password": "string"
+    },
+    "RegisterRequest": {
+      "username": "string",
+      "email": "string",
+      "password": "string",
+      "fullName": "? string"
+    },
+    "LogoutRequest": {
+      "refreshToken": "string"
+    },
+    "ChangePasswordRequest": {
+      "oldPassword": "string",
+      "newPassword": "string"
+    },
+    "AdminUpdateUserRequest": {
+      "role": "'SUPER_ADMIN' | 'USER'",
+      "isLocked": "boolean"
+    },
+    "UserSummary": {
+      "id": "string",
+      "username": "string",
+      "role": "'SUPER_ADMIN' | 'USER'"
+    },
+    "LoginResponse": {
+      "accessToken": "string",
+      "refreshToken": "string",
+      "expiresIn": "number",
+      "user": "UserSummary"
+    },
+    "RefreshTokenResponse": {
+      "accessToken": "string",
+      "expiresIn": "number"
+    },
+    "UserProfileResponse": {
+      "id": "string",
+      "username": "string",
+      "email": "string",
+      "role": "'SUPER_ADMIN' | 'USER'"
+    },
+    "AdminUserResponse": {
+      "id": "string",
+      "username": "string",
+      "email": "string",
+      "role": "'SUPER_ADMIN' | 'USER'",
+      "createdAt": "string",
+      "isLocked": "? boolean"
+    },
+    "NotificationItem": {
+      "id": "string",
+      "systemId": "string | null",
+      "systemName": "string",
+      "kind": "'RULE_TRIGGERED' | 'GATEWAY_OFFLINE' | 'GATEWAY_ONLINE'",
+      "severity": "'INFO' | 'WARN'",
+      "origin": "'CLOUD' | 'EDGE'",
+      "subjectId": "string",
+      "subjectName": "string",
+      "occurredAt": "string | null",
+      "receivedAt": "string",
+      "readAt": "string | null",
+      "actionExecuted": "boolean | null"
+    },
+    "Inbox": {
+      "items": "NotificationItem[]",
+      "unreadCount": "number",
+      "hasMore": "boolean",
+      "snapshotAt": "string"
+    },
+    "TelegramStatus": {
+      "available": "boolean",
+      "linked": "boolean"
+    },
+    "TelegramLink": {
+      "url": "string",
+      "expiresAt": "string"
+    },
+    "DashboardWidget": {
+      "id": "string",
+      "widgetType": "string",
+      "deviceId": "? string",
+      "title": "string",
+      "orderIndex": "number",
+      "colSpan": "? number",
+      "settings": "? Record<string, unknown>"
+    },
+    "DashboardVisibleSections": {
+      "gatewayHealth": "boolean",
+      "energyAlert": "boolean",
+      "recentEvents": "boolean"
+    },
+    "DashboardConfig": {
+      "id": "? string",
+      "userId": "? string",
+      "systemId": "? string",
+      "layoutName": "string",
+      "widgets": "DashboardWidget[]",
+      "updatedAt": "? string"
+    },
+    "DashboardStats": {
+      "totalSystems": "number",
+      "totalDevices": "number",
+      "onlineDevices": "number",
+      "offlineDevices": "number",
+      "totalGateways": "number",
+      "onlineGateways": "number",
+      "todayEnergyKwh": "number",
+      "todayCostVnd": "number",
+      "activeAlertsCount": "number",
+      "recentEvents": "Array<{ id: string; text: string; kind?: 'ACTION' | 'GATEWAY_OFFLINE' | 'GATEWAY_ONLINE' | 'RULE_TRIGGERED'; receivedOnly?: boolean; time: string; status: 'ONLINE' | 'ERROR' | 'MAINTENANCE'; }>"
+    },
+    "SpaceMeta": {
+      "spaceId": "string",
+      "spaceName": "string",
+      "systemId": "string",
+      "systemName": "string"
+    },
+    "ApiResponse": {
+      "success": "true",
+      "message": "string",
+      "data": "T"
+    },
+    "ErrorResponse": {
+      "success": "false",
+      "code": "string",
+      "message": "string",
+      "path": "string",
+      "timestamp": "string",
+      "requestId": "string",
+      "errors": "? { field: string; message: string; rejectedValue: unknown }[]"
+    },
+    "PageResponse": {
+      "content": "T[]",
+      "page": "number",
+      "size": "number",
+      "totalElements": "number",
+      "totalPages": "number"
+    }
+  },
+  "uses": {
+    "energy": {
+      "is_currently_on": [
+        "EnergyPage.tsx:48",
+        "EnergyPage.tsx:49",
+        "store.ts:188",
+        "store.ts:197",
+        "components/DeviceUsageTable.tsx:125"
+      ],
+      "is_over_runtime_alert": [
+        "EnergyPage.tsx:175",
+        "components/DeviceUsageTable.tsx:114",
+        "components/DeviceUsageTable.tsx:180",
+        "hooks/useDeviceUsageTable.ts:32"
+      ],
+      "from": [
+        "store.ts:85",
+        "store.ts:118",
+        "store.ts:280",
+        "hooks/useAuditLogs.ts:115",
+        "hooks/useDeviceUsageTable.ts:13"
+      ],
+      "to": [
+        "store.ts:86",
+        "store.ts:118",
+        "store.ts:281"
+      ],
+      "message": [
+        "store.ts:159",
+        "store.ts:178",
+        "hooks/useAuditLogs.ts:247",
+        "hooks/useEnergySystems.ts:34"
+      ],
+      "success": [
+        "store.ts:174"
+      ],
+      "electricity_price_per_kwh": [
+        "store.ts:191",
+        "components/EnergyStatsCards.tsx:146"
+      ],
+      "runtime_seconds": [
+        "store.ts:198",
+        "store.ts:255",
+        "components/EnergyUsageChart.tsx:53",
+        "hooks/useDeviceUsageTable.ts:46"
+      ],
+      "current_on_duration_seconds": [
+        "store.ts:199",
+        "hooks/useDeviceUsageTable.ts:43"
+      ],
+      "effective_watts": [
+        "store.ts:200",
+        "components/DeviceUsageTable.tsx:138"
+      ],
+      "auto_runtime_seconds": [
+        "store.ts:207",
+        "store.ts:208",
+        "store.ts:210",
+        "store.ts:211",
+        "store.ts:237",
+        "store.ts:260"
+      ],
+      "manual_runtime_seconds": [
+        "store.ts:208",
+        "components/EnergyStatsCards.tsx:34",
+        "components/EnergyUsageChart.tsx:232"
+      ],
+      "max_on_minutes": [
+        "store.ts:217",
+        "store.ts:217",
+        "store.ts:218",
+        "components/DeviceUsageTable.tsx:183",
+        "components/DeviceUsageTable.tsx:185",
+        "components/DeviceUsageTable.tsx:187"
+      ],
+      "total_kwh": [
+        "store.ts:227",
+        "store.ts:246",
+        "store.ts:261",
+        "components/EnergyStatsCards.tsx:35",
+        "components/EnergyUsageChart.tsx:53",
+        "components/EnergyUsageChart.tsx:236"
+      ],
+      "estimated_cost": [
+        "store.ts:228",
+        "store.ts:247",
+        "store.ts:262",
+        "components/EnergyStatsCards.tsx:142",
+        "components/EnergyUsageChart.tsx:53",
+        "components/EnergyUsageChart.tsx:240"
+      ],
+      "total_runtime_seconds": [
+        "store.ts:236"
+      ],
+      "date": [
+        "store.ts:254",
+        "components/EnergyUsageChart.tsx:176",
+        "components/EnergyUsageChart.tsx:203",
+        "components/EnergyUsageChart.tsx:222",
+        "utils/energyUtils.ts:66"
+      ],
+      "device_id": [
+        "components/AuditLogsTab.tsx:127",
+        "components/AuditLogsTab.tsx:127",
+        "components/AuditLogsTable.tsx:44",
+        "components/DeviceUsageTable.tsx:112",
+        "hooks/useAuditLogs.ts:96",
+        "hooks/useAuditLogs.ts:101"
+      ],
+      "device_name": [
+        "components/AuditLogsTab.tsx:128",
+        "components/AuditLogsTable.tsx:44",
+        "components/DeviceUsageTable.tsx:120",
+        "hooks/useAuditLogs.ts:97",
+        "hooks/useAuditLogs.ts:224",
+        "hooks/useDeviceUsageTable.ts:22"
+      ],
+      "space_name": [
+        "components/AuditLogsTab.tsx:128",
+        "components/AuditLogsTable.tsx:45",
+        "components/DeviceUsageTable.tsx:121",
+        "hooks/useAuditLogs.ts:98",
+        "hooks/useAuditLogs.ts:225",
+        "hooks/useDeviceUsageTable.ts:13"
+      ],
+      "id": [
+        "components/AuditLogsTable.tsx:41",
+        "components/EnergyHeader.tsx:86",
+        "components/EnergyHeader.tsx:93",
+        "components/EnergyHeader.tsx:96",
+        "components/EnergyHeader.tsx:98",
+        "components/EnergyUsageChart.tsx:109"
+      ],
+      "is_synced_from_offline": [
+        "components/AuditLogsTable.tsx:60",
+        "utils/energyUtils.ts:106",
+        "utils/energyUtils.ts:131"
+      ],
+      "page": [
+        "components/DeviceUsageTable.tsx:95",
+        "hooks/useDeviceUsageTable.ts:40",
+        "hooks/useTablePage.ts:6",
+        "hooks/useTablePage.ts:7"
+      ],
+      "power_override_watts": [
+        "components/DeviceUsageTable.tsx:139"
+      ],
+      "formatted_runtime": [
+        "components/DeviceUsageTable.tsx:152",
+        "components/EnergyStatsCards.tsx:53",
+        "components/EnergyUsageChart.tsx:223"
+      ],
+      "name": [
+        "components/EnergyHeader.tsx:86",
+        "hooks/useAuditLogs.ts:69",
+        "hooks/useAuditLogs.ts:77"
+      ],
+      "auto_runtime_percentage": [
+        "components/EnergyStatsCards.tsx:32"
+      ],
+      "content": [
+        "hooks/useAuditLogs.ts:64",
+        "hooks/useAuditLogs.ts:219",
+        "hooks/useEnergySystems.ts:24"
+      ],
+      "spaceId": [
+        "hooks/useAuditLogs.ts:78",
+        "hooks/useAuditLogs.ts:78"
+      ],
+      "sort": [
+        "hooks/useAuditLogs.ts:101",
+        "hooks/useAuditLogs.ts:239"
+      ],
+      "systemId": [
+        "hooks/useAuditLogs.ts:110"
+      ],
+      "totalElements": [
+        "hooks/useAuditLogs.ts:230"
+      ],
+      "totalPages": [
+        "hooks/useAuditLogs.ts:231"
+      ],
+      "items": [
+        "hooks/useAuditLogs.ts:238"
+      ],
+      "created_at": [
+        "hooks/useAuditLogs.ts:239",
+        "hooks/useAuditLogs.ts:239",
+        "utils/energyUtils.ts:107",
+        "utils/energyUtils.ts:132",
+        "utils/formatAuditPayload.ts:46"
+      ],
+      "action_type": [
+        "utils/energyUtils.ts:100",
+        "utils/formatAuditPayload.ts:50"
+      ],
+      "actionType": [
+        "utils/energyUtils.ts:100"
+      ],
+      "deviceId": [
+        "utils/energyUtils.ts:103",
+        "utils/energyUtils.ts:130"
+      ],
+      "triggered_by": [
+        "utils/energyUtils.ts:104",
+        "utils/formatAuditPayload.ts:52"
+      ],
+      "triggeredBy": [
+        "utils/energyUtils.ts:104"
+      ],
+      "command_payload": [
+        "utils/energyUtils.ts:105",
+        "utils/formatAuditPayload.ts:45"
+      ],
+      "commandPayload": [
+        "utils/energyUtils.ts:105"
+      ],
+      "isSyncedFromOffline": [
+        "utils/energyUtils.ts:106",
+        "utils/energyUtils.ts:131"
+      ],
+      "createdAt": [
+        "utils/energyUtils.ts:107",
+        "utils/energyUtils.ts:132"
+      ],
+      "payload": [
+        "utils/energyUtils.ts:138",
+        "utils/formatAuditPayload.ts:45"
+      ]
+    },
+    "systems": {
+      "id": [
+        "SystemsPage.tsx:117",
+        "SystemsPage.tsx:121",
+        "SystemsPage.tsx:129",
+        "SystemsPage.tsx:142",
+        "SystemsPage.tsx:347",
+        "SystemsPage.tsx:349"
+      ],
+      "name": [
+        "SystemsPage.tsx:122",
+        "SystemsPage.tsx:130",
+        "SystemsPage.tsx:143",
+        "SystemsPage.tsx:148",
+        "SystemsPage.tsx:240",
+        "SystemsPage.tsx:397"
+      ],
+      "success": [
+        "SystemsPage.tsx:143",
+        "SystemsPage.tsx:148",
+        "SystemsPage.tsx:518",
+        "SystemsPage.tsx:532"
+      ],
+      "data": [
+        "SystemsPage.tsx:160",
+        "SystemsPage.tsx:162",
+        "components/SystemFormModal.tsx:89",
+        "hooks/useSpaces.ts:70",
+        "hooks/useSpaces.ts:138",
+        "hooks/useSystems.ts:54"
+      ],
+      "message": [
+        "SystemsPage.tsx:161",
+        "SystemsPage.tsx:163",
+        "components/SpaceFormModal.tsx:61",
+        "components/SystemFormModal.tsx:89",
+        "components/SystemFormModal.tsx:90",
+        "components/SystemFormModal.tsx:92"
+      ],
+      "description": [
+        "SystemsPage.tsx:403",
+        "SystemsPage.tsx:405",
+        "components/SystemCard.tsx:77",
+        "components/SystemCard.tsx:79",
+        "components/SystemFormModal.tsx:33",
+        "components/SystemFormModal.tsx:200"
+      ],
+      "createdAt": [
+        "components/SpaceCard.tsx:22",
+        "components/SpaceCard.tsx:23",
+        "components/SystemCard.tsx:24",
+        "components/SystemCard.tsx:25"
+      ],
+      "controllersCount": [
+        "components/SpaceCard.tsx:26",
+        "components/SpaceCard.tsx:71",
+        "hooks/useSpaces.ts:9"
+      ],
+      "devicesCount": [
+        "components/SpaceCard.tsx:96",
+        "components/SpaceCard.tsx:96"
+      ],
+      "errors": [
+        "components/SpaceFormModal.tsx:46",
+        "components/SystemFormModal.tsx:63"
+      ],
+      "electricityPricePerKwh": [
+        "components/SystemCard.tsx:28",
+        "components/SystemCard.tsx:29",
+        "components/SystemFormModal.tsx:35",
+        "components/SystemFormModal.tsx:36",
+        "components/SystemFormModal.tsx:154",
+        "components/SystemFormModal.tsx:161"
+      ],
+      "rescuePin": [
+        "components/SystemCard.tsx:34",
+        "components/SystemCard.tsx:35",
+        "components/SystemCard.tsx:107",
+        "components/SystemCard.tsx:116",
+        "components/SystemFormModal.tsx:81",
+        "components/SystemFormModal.tsx:174"
+      ],
+      "spacesCount": [
+        "components/SystemCard.tsx:94"
+      ],
+      "systemId": [
+        "hooks/useSpaces.ts:30",
+        "hooks/useSpaces.ts:38"
+      ],
+      "page": [
+        "hooks/useSpaces.ts:30",
+        "hooks/useSystems.ts:40"
+      ],
+      "totalPages": [
+        "hooks/useSpaces.ts:59",
+        "hooks/useSpaces.ts:60",
+        "hooks/useSpaces.ts:64",
+        "hooks/useSpaces.ts:99",
+        "hooks/useSystems.ts:38",
+        "hooks/useSystems.ts:82"
+      ],
+      "content": [
+        "hooks/useSpaces.ts:63",
+        "hooks/useSpaces.ts:98",
+        "hooks/useSystems.ts:37",
+        "hooks/useSystems.ts:43",
+        "hooks/useSystems.ts:45",
+        "hooks/useSystems.ts:46"
+      ],
+      "totalElements": [
+        "hooks/useSpaces.ts:65",
+        "hooks/useSystems.ts:39",
+        "hooks/useSystems.ts:83"
+      ],
+      "code": [
+        "hooks/useSpaces.ts:140"
+      ]
+    },
+    "auth": {
+      "role": [
+        "AdminUsersPage.tsx:20",
+        "ProfilePage.tsx:40",
+        "components/ProfileDetailsCard.tsx:34",
+        "components/UserActionModal.tsx:70",
+        "components/UserTableRow.tsx:47",
+        "components/UserTableRow.tsx:81"
+      ],
+      "data": [
+        "AdminUsersPage.tsx:85",
+        "AdminUsersPage.tsx:86",
+        "hooks/useAdminUsers.ts:56",
+        "hooks/useAdminUsers.ts:57",
+        "hooks/useChangePassword.ts:77",
+        "hooks/useChangePassword.ts:78"
+      ],
+      "message": [
+        "AdminUsersPage.tsx:85",
+        "AdminUsersPage.tsx:86",
+        "components/AuthError.tsx:19",
+        "hooks/useAdminUsers.ts:56",
+        "hooks/useAdminUsers.ts:57",
+        "hooks/useChangePassword.ts:77"
+      ],
+      "id": [
+        "AdminUsersPage.tsx:148",
+        "ProfilePage.tsx:41",
+        "components/ProfileDetailsCard.tsx:35",
+        "components/UserTable.tsx:101",
+        "components/UserTable.tsx:103",
+        "hooks/useAdminUsers.ts:96"
+      ],
+      "username": [
+        "LoginPage.tsx:33",
+        "LoginPage.tsx:34",
+        "ProfilePage.tsx:39",
+        "RegisterPage.tsx:34",
+        "RegisterPage.tsx:34",
+        "components/ProfileDetailsCard.tsx:33"
+      ],
+      "password": [
+        "LoginPage.tsx:45",
+        "LoginPage.tsx:46",
+        "components/RegisterForm.tsx:69",
+        "components/RegisterForm.tsx:70",
+        "hooks/useLogin.ts:45",
+        "hooks/useRegister.ts:55"
+      ],
+      "kind": [
+        "LoginPage.tsx:69",
+        "components/AuthError.tsx:21",
+        "components/AuthError.tsx:26"
+      ],
+      "oldPassword": [
+        "components/ChangePasswordForm.tsx:86",
+        "components/ChangePasswordForm.tsx:89",
+        "utils/passwordValidation.ts:24"
+      ],
+      "newPassword": [
+        "components/ChangePasswordForm.tsx:103",
+        "components/ChangePasswordForm.tsx:107",
+        "utils/passwordValidation.ts:28",
+        "utils/passwordValidation.ts:30",
+        "utils/passwordValidation.ts:32"
+      ],
+      "email": [
+        "components/ProfileDetailsCard.tsx:76",
+        "components/RegisterForm.tsx:54",
+        "components/RegisterForm.tsx:55",
+        "components/UserTableRow.tsx:42",
+        "hooks/useAdminUsers.ts:115",
+        "hooks/useAdminUsers.ts:115"
+      ],
+      "fullName": [
+        "components/RegisterForm.tsx:41",
+        "components/RegisterForm.tsx:42",
+        "hooks/useRegister.ts:56",
+        "utils/registerValidation.ts:53",
+        "utils/registerValidation.ts:53",
+        "utils/registerValidation.ts:54"
+      ],
+      "isLocked": [
+        "components/UserActionModal.tsx:35",
+        "components/UserActionModal.tsx:42",
+        "components/UserActionModal.tsx:55",
+        "components/UserActionModal.tsx:74",
+        "components/UserActionModal.tsx:92",
+        "components/UserTableRow.tsx:21"
+      ],
+      "createdAt": [
+        "components/UserTableRow.tsx:65",
+        "components/UserTableRow.tsx:66"
+      ],
+      "content": [
+        "hooks/useAdminUsers.ts:46"
+      ],
+      "totalPages": [
+        "hooks/useAdminUsers.ts:47"
+      ],
+      "totalElements": [
+        "hooks/useAdminUsers.ts:48"
+      ],
+      "errors": [
+        "hooks/useChangePassword.ts:52"
+      ],
+      "success": [
+        "hooks/useChangePassword.ts:69"
+      ],
+      "accessToken": [
+        "hooks/useLogin.ts:47"
+      ],
+      "refreshToken": [
+        "hooks/useLogin.ts:47"
+      ],
+      "user": [
+        "hooks/useLogin.ts:47"
+      ],
+      "from": [
+        "hooks/useLogin.ts:48"
+      ],
+      "code": [
+        "hooks/useRegister.ts:84",
+        "hooks/useRegister.ts:86",
+        "utils/authRequestError.ts:15"
+      ]
+    },
+    "notifications": {
+      "systemName": [
+        "NotificationDetailPage.tsx:24",
+        "components/NotificationBanner.tsx:25",
+        "components/NotificationListItem.tsx:23",
+        "utils/desktopNotifications.ts:17"
+      ],
+      "subjectName": [
+        "NotificationDetailPage.tsx:24",
+        "components/NotificationBanner.tsx:25",
+        "components/NotificationListItem.tsx:23",
+        "utils/desktopNotifications.ts:17"
+      ],
+      "occurredAt": [
+        "NotificationDetailPage.tsx:29",
+        "NotificationDetailPage.tsx:30",
+        "components/NotificationListItem.tsx:27",
+        "components/NotificationListItem.tsx:29",
+        "components/NotificationListItem.tsx:30"
+      ],
+      "receivedAt": [
+        "NotificationDetailPage.tsx:34",
+        "components/NotificationListItem.tsx:27",
+        "components/NotificationListItem.tsx:31",
+        "hooks/useNotificationBell.ts:59"
+      ],
+      "origin": [
+        "NotificationDetailPage.tsx:36",
+        "components/NotificationListItem.tsx:33"
+      ],
+      "actionExecuted": [
+        "NotificationDetailPage.tsx:38"
+      ],
+      "systemId": [
+        "NotificationDetailPage.tsx:46"
+      ],
+      "kind": [
+        "NotificationDetailPage.tsx:49",
+        "NotificationDetailPage.tsx:51",
+        "utils/formatNotification.ts:20"
+      ],
+      "subjectId": [
+        "NotificationDetailPage.tsx:49"
+      ],
+      "items": [
+        "NotificationHistoryPage.tsx:23",
+        "NotificationHistoryPage.tsx:24",
+        "components/NotificationBellView.tsx:90",
+        "components/NotificationBellView.tsx:93",
+        "hooks/useNotificationBell.ts:23",
+        "hooks/useNotificationInbox.ts:28"
+      ],
+      "id": [
+        "NotificationHistoryPage.tsx:25",
+        "components/NotificationBanner.tsx:19",
+        "components/NotificationBellView.tsx:91",
+        "components/NotificationListItem.tsx:17",
+        "components/NotificationListItem.tsx:18",
+        "hooks/useNotificationBell.ts:23"
+      ],
+      "hasMore": [
+        "NotificationHistoryPage.tsx:27",
+        "NotificationHistoryPage.tsx:40"
+      ],
+      "linked": [
+        "NotificationSettingsPage.tsx:12",
+        "NotificationSettingsPage.tsx:17",
+        "NotificationSettingsPage.tsx:65",
+        "hooks/useTelegramSettings.ts:23",
+        "hooks/useTelegramSettings.ts:57"
+      ],
+      "available": [
+        "NotificationSettingsPage.tsx:14",
+        "NotificationSettingsPage.tsx:65"
+      ],
+      "url": [
+        "NotificationSettingsPage.tsx:72"
+      ],
+      "expiresAt": [
+        "NotificationSettingsPage.tsx:76"
+      ],
+      "unreadCount": [
+        "components/NotificationBellView.tsx:39"
+      ],
+      "readAt": [
+        "components/NotificationListItem.tsx:13",
+        "components/NotificationListItem.tsx:21",
+        "hooks/useNotificationBell.ts:23",
+        "hooks/useNotificationDetail.ts:24",
+        "hooks/useNotificationInbox.ts:28"
+      ],
+      "severity": [
+        "hooks/useNotificationBell.ts:20"
+      ],
+      "snapshotAt": [
+        "hooks/useNotificationBell.ts:56",
+        "hooks/useNotificationBell.ts:59"
+      ],
+      "page": [
+        "hooks/useNotificationHistory.ts:12",
+        "hooks/useNotificationHistory.ts:28"
+      ]
+    },
+    "dashboard": {
+      "id": [
+        "DashboardOverviewPage.tsx:49",
+        "DashboardOverviewPage.tsx:54",
+        "DashboardOverviewPage.tsx:85",
+        "DashboardOverviewPage.tsx:86",
+        "store.ts:166",
+        "store.ts:171"
+      ],
+      "recentEvents": [
+        "DashboardOverviewPage.tsx:73",
+        "components/CustomizeLayoutTab.tsx:79",
+        "hooks/useDashboardOverview.ts:183"
+      ],
+      "name": [
+        "DashboardOverviewPage.tsx:91",
+        "store.ts:174",
+        "store.ts:216",
+        "components/CustomizeDevicesTab.tsx:78",
+        "components/CustomizeDevicesTab.tsx:253",
+        "components/CustomizeDevicesTab.tsx:271"
+      ],
+      "message": [
+        "store.ts:130"
+      ],
+      "widgets": [
+        "store.ts:164",
+        "store.ts:164",
+        "store.ts:194",
+        "store.ts:205",
+        "store.ts:205",
+        "store.ts:241"
+      ],
+      "deviceId": [
+        "store.ts:166",
+        "store.ts:206",
+        "store.ts:242",
+        "store.ts:242",
+        "components/CustomizeDashboardModal.tsx:46",
+        "components/CustomizeDevicesTab.tsx:226"
+      ],
+      "layoutName": [
+        "store.ts:182",
+        "store.ts:228",
+        "store.ts:272"
+      ],
+      "systemId": [
+        "components/CustomizeDashboardModal.tsx:57",
+        "utils/overview.ts:114",
+        "utils/overview.ts:147",
+        "utils/spaceMeta.ts:14",
+        "utils/spaceMeta.ts:18"
+      ],
+      "spaceId": [
+        "components/CustomizeDevicesTab.tsx:59",
+        "components/CustomizeDevicesTab.tsx:60",
+        "components/CustomizeDevicesTab.tsx:70",
+        "components/CustomizeDevicesTab.tsx:95",
+        "components/CustomizeDevicesTab.tsx:99",
+        "components/CustomizeDevicesTab.tsx:129"
+      ],
+      "from": [
+        "components/CustomizeDevicesTab.tsx:63",
+        "components/CustomizeDevicesTab.tsx:102",
+        "utils/overview.ts:10"
+      ],
+      "spaceName": [
+        "components/CustomizeDevicesTab.tsx:79",
+        "components/CustomizeDevicesTab.tsx:130",
+        "components/CustomizeDevicesTab.tsx:199",
+        "utils/spaceMeta.ts:26",
+        "utils/spaceMeta.ts:29"
+      ],
+      "systemName": [
+        "components/CustomizeDevicesTab.tsx:80",
+        "components/CustomizeDevicesTab.tsx:202"
+      ],
+      "items": [
+        "components/CustomizeDevicesTab.tsx:97",
+        "components/RoomDrawer.tsx:35"
+      ],
+      "size": [
+        "components/CustomizeDevicesTab.tsx:165"
+      ],
+      "energyAlert": [
+        "components/CustomizeLayoutTab.tsx:53",
+        "hooks/useDashboardOverview.ts:179"
+      ],
+      "gatewayHealth": [
+        "components/CustomizeLayoutTab.tsx:66",
+        "hooks/useDashboardOverview.ts:179"
+      ],
+      "title": [
+        "components/CustomizeLayoutTab.tsx:101",
+        "components/DashboardKpiGrid.tsx:20",
+        "components/DashboardKpiGrid.tsx:25"
+      ],
+      "description": [
+        "components/CustomizeLayoutTab.tsx:104"
+      ],
+      "kind": [
+        "components/PinnedWidgetsSection.tsx:38",
+        "components/PinnedWidgetsSection.tsx:40",
+        "components/RecentEventsSection.tsx:33",
+        "components/RecentEventsSection.tsx:33",
+        "utils/overview.ts:219",
+        "utils/overview.ts:221"
+      ],
+      "user": [
+        "hooks/useDashboardOverview.ts:12"
+      ],
+      "content": [
+        "hooks/useDashboardOverview.ts:33",
+        "hooks/useDashboardOverview.ts:36",
+        "hooks/useDashboardOverview.ts:38",
+        "hooks/useDashboardOverview.ts:41",
+        "hooks/useDashboardOverview.ts:42"
+      ],
+      "todayEnergyKwh": [
+        "hooks/useDashboardOverview.ts:133"
+      ],
+      "todayCostVnd": [
+        "hooks/useDashboardOverview.ts:135"
+      ],
+      "username": [
+        "hooks/useDashboardOverview.ts:186"
+      ],
+      "date": [
+        "utils/overview.ts:15"
+      ],
+      "total_kwh": [
+        "utils/overview.ts:15"
+      ],
+      "sort": [
+        "utils/overview.ts:163",
+        "utils/overview.ts:165"
+      ],
+      "orderIndex": [
+        "utils/overview.ts:163",
+        "utils/overview.ts:163"
+      ],
+      "device_id": [
+        "utils/overview.ts:167"
+      ],
+      "is_over_runtime_alert": [
+        "utils/overview.ts:171"
+      ],
+      "current_on_duration_seconds": [
+        "utils/overview.ts:174"
+      ],
+      "effective_watts": [
+        "utils/overview.ts:195"
+      ]
+    },
+    "common": {}
+  },
+  "traces": {
+    "Notification.inbox": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:34",
+      "calls": [
+        "notifications.findByRecipientIdOrderByReceivedAtDescIdDesc",
+        "notifications.countByRecipientIdAndReadAtIsNull"
+      ],
+      "errors": []
+    },
+    "Notification.get": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:46",
+      "calls": [
+        "notifications.findByIdAndRecipientId"
+      ],
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    "Notification.read": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:55",
+      "calls": [
+        "notifications.markRead"
+      ],
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    "Notification.readThrough": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:63",
+      "calls": [
+        "notifications.markReadThrough"
+      ],
+      "errors": []
+    },
+    "Notification.cloudRule": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:69",
+      "calls": [
+        "notifications.insertCloudRule"
+      ],
+      "errors": []
+    },
+    "Notification.gateway": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:78",
+      "calls": [
+        "notifications.insertGateway"
+      ],
+      "errors": []
+    },
+    "Notification.edgeRule": {
+      "file": "com/iot/platform/modules/notification/service/impl/NotificationServiceImpl.java:89",
+      "calls": [
+        "notifications.insertEdgeRule",
+        "notifications.existsByIdAndSourceControllerIdAndSubjectIdAndOrigin"
+      ],
+      "errors": []
+    },
+    "Telegram.status": {
+      "file": "com/iot/platform/modules/notification/service/impl/TelegramServiceImpl.java:90",
+      "calls": [],
+      "errors": []
+    },
+    "Telegram.createLink": {
+      "file": "com/iot/platform/modules/notification/service/impl/TelegramServiceImpl.java:97",
+      "calls": [],
+      "errors": [
+        "TELEGRAM_UNAVAILABLE",
+        "TELEGRAM_ALREADY_LINKED"
+      ]
+    },
+    "Telegram.unlink": {
+      "file": "com/iot/platform/modules/notification/service/impl/TelegramServiceImpl.java:112",
+      "calls": [],
+      "errors": []
+    },
+    "Auth.register": {
+      "file": "com/iot/platform/modules/auth/auth/service/impl/AuthServiceImpl.java:53",
+      "calls": [
+        "userRepository.existsByUsername",
+        "userRepository.existsByEmail",
+        "roleRepository.findByName",
+        "passwordEncoder.encode",
+        "userMapper.toProfileResponse",
+        "userRepository.saveAndFlush"
+      ],
+      "errors": [
+        "USERNAME_ALREADY_EXISTS",
+        "EMAIL_ALREADY_EXISTS",
+        "CONFLICT"
+      ]
+    },
+    "Auth.login": {
+      "file": "com/iot/platform/modules/auth/auth/service/impl/AuthServiceImpl.java:90",
+      "calls": [
+        "userRepository.findByUsername",
+        "passwordEncoder.matches",
+        "jwtProvider.generateAccessToken",
+        "jwtProvider.generateRefreshToken",
+        "jwtProvider.parseClaims",
+        "refreshTokenRepository.save",
+        "jwtProvider.getAccessTokenExpirationSeconds"
+      ],
+      "errors": [
+        "AUTH_INVALID_CREDENTIALS"
+      ]
+    },
+    "Auth.refresh": {
+      "file": "com/iot/platform/modules/auth/auth/service/impl/AuthServiceImpl.java:128",
+      "calls": [
+        "userRepository.findById",
+        "jwtProvider.getUserId",
+        "jwtProvider.generateAccessToken",
+        "jwtProvider.getAccessTokenExpirationSeconds"
+      ],
+      "errors": [
+        "AUTH_ACCOUNT_LOCKED"
+      ]
+    },
+    "Auth.logout": {
+      "file": "com/iot/platform/modules/auth/auth/service/impl/AuthServiceImpl.java:151",
+      "calls": [
+        "jwtProvider.getJti",
+        "refreshTokenRepository.findById",
+        "refreshTokenRepository.save"
+      ],
+      "errors": []
+    },
+    "User.getProfile": {
+      "file": "com/iot/platform/modules/auth/user/service/impl/UserServiceImpl.java:42",
+      "calls": [
+        "userMapper.toProfileResponse"
+      ],
+      "errors": []
+    },
+    "User.updateProfile": {
+      "file": "com/iot/platform/modules/auth/user/service/impl/UserServiceImpl.java:48",
+      "calls": [
+        "userRepository.existsByEmailAndIdNot",
+        "userMapper.toProfileResponse",
+        "userRepository.saveAndFlush"
+      ],
+      "errors": [
+        "EMAIL_ALREADY_EXISTS"
+      ]
+    },
+    "User.changePassword": {
+      "file": "com/iot/platform/modules/auth/user/service/impl/UserServiceImpl.java:69",
+      "calls": [
+        "passwordEncoder.matches",
+        "passwordEncoder.encode",
+        "userRepository.save"
+      ],
+      "errors": [
+        "AUTH_INVALID_CREDENTIALS"
+      ]
+    },
+    "User.listUsers": {
+      "file": "com/iot/platform/modules/auth/user/service/impl/UserServiceImpl.java:79",
+      "calls": [
+        "userRepository.findAll"
+      ],
+      "errors": []
+    },
+    "User.updateUserByAdmin": {
+      "file": "com/iot/platform/modules/auth/user/service/impl/UserServiceImpl.java:85",
+      "calls": [
+        "roleRepository.findByName",
+        "refreshTokenRepository.revokeAllByUserId",
+        "userRepository.save"
+      ],
+      "errors": [
+        "VALIDATION_ERROR"
+      ]
+    },
+    "Controller.claim": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:174",
+      "calls": [],
+      "errors": []
+    },
+    "Controller.claimUnassigned": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:179",
+      "calls": [
+        "controllerRepository.findByMacAddressForUpdate",
+        "controllerMapper.toClaimResponse"
+      ],
+      "errors": [
+        "CONTROLLER_ALREADY_CLAIMED",
+        "CONTROLLER_CLAIM_INVALID"
+      ]
+    },
+    "Controller.initClaim": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:277",
+      "calls": [],
+      "errors": []
+    },
+    "Controller.initClaimUnassigned": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:282",
+      "calls": [],
+      "errors": []
+    },
+    "Controller.attachToSpace": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:376",
+      "calls": [
+        "controllerRepository.findByIdForUpdate",
+        "aclSecurityService.validateSpaceAccess",
+        "controllerRepository.saveAndFlush",
+        "controllerMapper.toClaimResponse"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND",
+        "CONTROLLER_ACCESS_DENIED",
+        "CONTROLLER_NOT_CLAIMED"
+      ]
+    },
+    "Controller.activate": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:436",
+      "calls": [
+        "controllerRepository.findByMacAddressForUpdate",
+        "controllerRepository.saveAndFlush"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND",
+        "AUTH_TOKEN_EXPIRED",
+        "AUTH_TOKEN_INVALID"
+      ]
+    },
+    "Controller.regenerateToken": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:511",
+      "calls": [
+        "controllerRepository.findByIdForUpdate",
+        "aclSecurityService.validateSpaceAccess",
+        "controllerRepository.saveAndFlush"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND",
+        "CONTROLLER_ACCESS_DENIED"
+      ]
+    },
+    "Controller.unclaim": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:549",
+      "calls": [
+        "controllerRepository.findById",
+        "controllerRepository.save",
+        "deviceRepository.findAllByControllerId",
+        "deviceRepository.saveAll"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND"
+      ]
+    },
+    "Controller.update": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:578",
+      "calls": [
+        "controllerRepository.findById",
+        "aclSecurityService.validateSpaceAccess",
+        "controllerRepository.save",
+        "controllerMapper.toResponse"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND"
+      ]
+    },
+    "Controller.getById": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:609",
+      "calls": [
+        "controllerRepository.findById",
+        "controllerMapper.toDetailResponse"
+      ],
+      "errors": [
+        "CONTROLLER_NOT_FOUND"
+      ]
+    },
+    "Controller.listAll": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:619",
+      "calls": [
+        "controllerRepository.findAll",
+        "controllerRepository.findAllByOwnerId"
+      ],
+      "errors": []
+    },
+    "Controller.listBySpace": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:628",
+      "calls": [
+        "controllerRepository.findBySpaceId"
+      ],
+      "errors": []
+    },
+    "Controller.handleMqttStatus": {
+      "file": "com/iot/platform/modules/device/controller/service/impl/ControllerServiceImpl.java:637",
+      "calls": [
+        "controllerRepository.findByMacAddress",
+        "objectMapper.readTree",
+        "controllerRepository.save"
+      ],
+      "errors": []
+    },
+    "DashboardConfig.setEnergyService": {
+      "file": "com/iot/platform/modules/system/dashboard/service/impl/DashboardConfigServiceImpl.java:61",
+      "calls": [],
+      "errors": []
+    },
+    "DashboardConfig.getDashboardConfig": {
+      "file": "com/iot/platform/modules/system/dashboard/service/impl/DashboardConfigServiceImpl.java:67",
+      "calls": [
+        "dashboardConfigRepository.findByUserIdAndSystemId",
+        "dashboardConfigRepository.findGlobalByUserId",
+        "dashboardConfigMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "DashboardConfig.saveDashboardConfig": {
+      "file": "com/iot/platform/modules/system/dashboard/service/impl/DashboardConfigServiceImpl.java:91",
+      "calls": [
+        "dashboardConfigRepository.findByUserIdAndSystemId",
+        "dashboardConfigRepository.findGlobalByUserId",
+        "dashboardConfigRepository.save",
+        "dashboardConfigMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "DashboardConfig.getOverviewStats": {
+      "file": "com/iot/platform/modules/system/dashboard/service/impl/DashboardConfigServiceImpl.java:123",
+      "calls": [
+        "spaceRepository.findBySystemId",
+        "systemRepository.findByOwnerId",
+        "spaceRepository.findBySystemIdIn",
+        "deviceRepository.findBySpaceIdIn",
+        "controllerRepository.findBySpaceIdIn",
+        "energyService.getEnergySummary",
+        "dailyEnergyUsageRepository.aggregateSummaryByDeviceIds"
+      ],
+      "errors": []
+    },
+    "Space.create": {
+      "file": "com/iot/platform/modules/system/space/service/impl/SpaceServiceImpl.java:55",
+      "calls": [
+        "spaceRepository.existsBySystemIdAndNameIgnoreCase",
+        "spaceMapper.toEntity",
+        "spaceRepository.save",
+        "spaceMapper.toResponse"
+      ],
+      "errors": [
+        "SPACE_NAME_ALREADY_EXISTS"
+      ]
+    },
+    "Space.getSpacesBySystemId": {
+      "file": "com/iot/platform/modules/system/space/service/impl/SpaceServiceImpl.java:81",
+      "calls": [
+        "spaceRepository.findBySystemIdAndNameContainingIgnoreCase",
+        "spaceRepository.findBySystemId",
+        "spaceMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "Space.getById": {
+      "file": "com/iot/platform/modules/system/space/service/impl/SpaceServiceImpl.java:109",
+      "calls": [
+        "spaceMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "Space.update": {
+      "file": "com/iot/platform/modules/system/space/service/impl/SpaceServiceImpl.java:123",
+      "calls": [
+        "spaceRepository.existsBySystemIdAndNameIgnoreCaseAndIdNot",
+        "spaceMapper.updateEntityFromDto",
+        "spaceRepository.save",
+        "controllerRepository.findBySpaceIdIn",
+        "spaceMapper.toResponse"
+      ],
+      "errors": [
+        "SPACE_NAME_ALREADY_EXISTS"
+      ]
+    },
+    "Space.delete": {
+      "file": "com/iot/platform/modules/system/space/service/impl/SpaceServiceImpl.java:185",
+      "calls": [
+        "controllerRepository.findBySpaceIdIn",
+        "controllerRepository.existsBySpaceId",
+        "deviceRepository.existsBySpaceId",
+        "controllerRepository.saveAll",
+        "spaceRepository.delete"
+      ],
+      "errors": [
+        "SPACE_HAS_CONTROLLERS",
+        "SPACE_HAS_DEVICES"
+      ]
+    },
+    "System.create": {
+      "file": "com/iot/platform/modules/system/system/service/impl/SystemServiceImpl.java:59",
+      "calls": [
+        "systemRepository.existsByOwnerIdAndNameIgnoreCase",
+        "systemMapper.toEntity",
+        "systemRepository.save",
+        "systemMapper.toResponse"
+      ],
+      "errors": [
+        "SYSTEM_NAME_ALREADY_EXISTS"
+      ]
+    },
+    "System.getSystems": {
+      "file": "com/iot/platform/modules/system/system/service/impl/SystemServiceImpl.java:80",
+      "calls": [
+        "systemRepository.findByOwnerIdAndNameContainingIgnoreCase",
+        "systemRepository.findByOwnerId",
+        "systemMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "System.getById": {
+      "file": "com/iot/platform/modules/system/system/service/impl/SystemServiceImpl.java:107",
+      "calls": [
+        "spaceRepository.countBySystemId",
+        "systemMapper.toResponse"
+      ],
+      "errors": []
+    },
+    "System.update": {
+      "file": "com/iot/platform/modules/system/system/service/impl/SystemServiceImpl.java:120",
+      "calls": [
+        "systemRepository.existsByOwnerIdAndNameIgnoreCaseAndIdNot",
+        "systemMapper.updateEntityFromDto",
+        "systemRepository.save",
+        "spaceRepository.countBySystemId",
+        "systemMapper.toResponse"
+      ],
+      "errors": [
+        "SYSTEM_NAME_ALREADY_EXISTS",
+        "RESCUE_PIN_INVALID"
+      ]
+    },
+    "System.delete": {
+      "file": "com/iot/platform/modules/system/system/service/impl/SystemServiceImpl.java:193",
+      "calls": [
+        "spaceRepository.findBySystemId",
+        "controllerRepository.findBySpaceIdIn",
+        "deviceRepository.findBySpaceIdIn",
+        "systemRepository.delete"
+      ],
+      "errors": [
+        "SYSTEM_HAS_CONTROLLERS",
+        "SPACE_HAS_DEVICES"
+      ]
+    },
+    "DailyEnergyUsage.findAll": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/DailyEnergyUsageServiceImpl.java:32",
+      "calls": [
+        "repository.findAll"
+      ],
+      "errors": []
+    },
+    "DailyEnergyUsage.findById": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/DailyEnergyUsageServiceImpl.java:38",
+      "calls": [
+        "repository.findById",
+        "mapper.toResponse"
+      ],
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    "DailyEnergyUsage.create": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/DailyEnergyUsageServiceImpl.java:45",
+      "calls": [
+        "mapper.toEntity",
+        "energyCostCalculator.calculateCost",
+        "repository.save",
+        "mapper.toResponse"
+      ],
+      "errors": []
+    },
+    "DailyEnergyUsage.delete": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/DailyEnergyUsageServiceImpl.java:56",
+      "calls": [
+        "repository.existsById",
+        "repository.deleteById"
+      ],
+      "errors": [
+        "NOT_FOUND"
+      ]
+    },
+    "Energy.setControllerRepository": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:78",
+      "calls": [],
+      "errors": []
+    },
+    "Energy.setCurrentUserProvider": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:82",
+      "calls": [],
+      "errors": []
+    },
+    "Energy.getEnergySummary": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:149",
+      "calls": [
+        "systemRepository.findById",
+        "dailyEnergyUsageRepository.aggregateSummaryByDeviceIds",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDate"
+      ],
+      "errors": [
+        "SYSTEM_NOT_FOUND"
+      ]
+    },
+    "Energy.getDeviceUsages": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:273",
+      "calls": [
+        "systemRepository.findById",
+        "dailyEnergyUsageRepository.aggregateDeviceUsageByDeviceIds",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDate"
+      ],
+      "errors": [
+        "SYSTEM_NOT_FOUND"
+      ]
+    },
+    "Energy.getDailyUsages": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:428",
+      "calls": [
+        "systemRepository.findById",
+        "dailyEnergyUsageRepository.aggregateDailyByDeviceIds",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDate"
+      ],
+      "errors": [
+        "SYSTEM_NOT_FOUND"
+      ]
+    },
+    "Energy.scheduleDailyEnergyCalculation": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:551",
+      "calls": [],
+      "errors": []
+    },
+    "Energy.catchUpMissedDailyCalculationsOnStartup": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:563",
+      "calls": [
+        "deviceRepository.findAll",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDate",
+        "actionLogRepository.findByDeviceIdAndCreatedAtBetweenOrderByCreatedAtAsc",
+        "actionLogRepository.findFirstByDeviceIdAndCreatedAtLessThanOrderByCreatedAtDesc"
+      ],
+      "errors": []
+    },
+    "Energy.calculateDailyEnergyForDate": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:607",
+      "calls": [
+        "deviceRepository.findAll"
+      ],
+      "errors": []
+    },
+    "Energy.calculateDailyEnergyForDeviceAndDate": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:626",
+      "calls": [
+        "deviceRepository.findById",
+        "deviceTemplateRepository.findById",
+        "spaceRepository.findById",
+        "systemRepository.findById",
+        "actionLogRepository.findFirstByDeviceIdAndCreatedAtLessThanOrderByCreatedAtDesc",
+        "actionLogRepository.findByDeviceIdAndCreatedAtBetweenOrderByCreatedAtAsc",
+        "controllerRepository.findById",
+        "ActionLogRuntimeCalculator.pairDayLogs",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDate",
+        "dailyEnergyUsageRepository.save"
+      ],
+      "errors": [
+        "DEVICE_NOT_FOUND"
+      ]
+    },
+    "Energy.getDeviceEnergy": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:706",
+      "calls": [
+        "deviceRepository.findById",
+        "spaceRepository.findById",
+        "systemRepository.findById",
+        "dailyEnergyUsageRepository.findByDeviceIdAndRecordDateBetweenOrderByRecordDateAsc"
+      ],
+      "errors": [
+        "DEVICE_NOT_FOUND"
+      ]
+    },
+    "Energy.getSystemEnergy": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:761",
+      "calls": [
+        "systemRepository.findById",
+        "dailyEnergyUsageRepository.findByDeviceIdInAndRecordDateBetweenOrderByRecordDateAsc"
+      ],
+      "errors": [
+        "SYSTEM_NOT_FOUND"
+      ]
+    },
+    "Energy.getEvnPricing": {
+      "file": "com/iot/platform/modules/telemetry/energy/service/impl/EnergyServiceImpl.java:870",
+      "calls": [
+        "evnTariffCalculator.getEvnPricing"
+      ],
+      "errors": []
+    },
+    "DeviceLog.getTelemetry": {
+      "file": "com/iot/platform/modules/telemetry/logquery/service/impl/DeviceLogServiceImpl.java:44",
+      "calls": [
+        "securityService.validateDeviceAccess",
+        "telemetryLogRepository.findByDeviceAndRange"
+      ],
+      "errors": []
+    },
+    "DeviceLog.getActions": {
+      "file": "com/iot/platform/modules/telemetry/logquery/service/impl/DeviceLogServiceImpl.java:54",
+      "calls": [
+        "securityService.validateDeviceAccess",
+        "actionLogRepository.findByDeviceAndRange"
+      ],
+      "errors": []
+    },
+    "EdgeSync.processChunk": {
+      "file": "com/iot/platform/modules/telemetry/sync/service/impl/EdgeSyncServiceImpl.java:62",
+      "calls": [
+        "controllerRepository.findByMacAddress",
+        "deviceRepository.findAllById",
+        "telemetryLogRepository.saveAll",
+        "actionLogRepository.saveAll",
+        "energyService.calculateDailyEnergyForDeviceAndDate"
+      ],
+      "errors": []
+    }
+  }
+}
